@@ -7,6 +7,9 @@ export type ParkingReceiptSnapshot = {
   address: string | null;
   // Teléfono de contacto de la empresa (lo carga la plataforma). Ausente en comprobantes anteriores.
   contactPhone?: string | null;
+  // Texto libre que el administrador puso al pie (el horario, por ejemplo), tal como estaba al
+  // emitirse. Puede tener varios renglones. Ausente en comprobantes anteriores.
+  note?: string | null;
   plate: string;
   vehicleType: string;
   entryDay: string | null;

@@ -145,6 +145,15 @@ export async function receiptImage(receipt: ParkingReceiptSnapshot): Promise<Blo
   }
 
   rule();
+  // Lo que escribió el administrador (el horario, por ejemplo), renglón por renglón; un renglón vacío
+  // queda como un poco de aire.
+  if (receipt.note) {
+    for (const line of receipt.note.split('\n')) {
+      if (line.trim()) paragraph(line, { font: '22px Arial', size: 22 });
+      else y += 14;
+    }
+    y += 18;
+  }
   paragraph('Conservá este comprobante.', { font: 'bold 22px Arial', size: 22 });
   paragraph('No válido como factura.', { font: '22px Arial', color: MUTED, size: 22, gap: 4 });
 

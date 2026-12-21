@@ -91,6 +91,8 @@ export function ParkingReceiptView({ receipt }: { receipt: ParkingReceiptSnapsho
       <div className="my-5 border-t border-dashed border-neutral-300" />
 
       <footer className="text-center text-[11px] leading-relaxed text-neutral-600">
+        {/* Lo que escribió el administrador (el horario, por ejemplo), con sus renglones. */}
+        {receipt.note && <p className="receipt-note mb-3 whitespace-pre-line text-xs text-black">{receipt.note}</p>}
         <p className="font-semibold text-black">Conservá este comprobante.</p>
         <p>No válido como factura.</p>
       </footer>
